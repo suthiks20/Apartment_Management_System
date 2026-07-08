@@ -1,0 +1,170 @@
+const MAINTENANCE_HEADS = {
+  NAME: 'maintenance_heads',
+  COLUMNS: {
+    ID: 'id',
+    SOCIETY_ID: 'society_id',
+    HEAD_NAME: 'head_name',
+    HEAD_TYPE: 'head_type',
+    CALCULATION_BASIS: 'calculation_basis',
+    AMOUNT: 'amount',
+    GST_APPLICABLE: 'gst_applicable',
+    GST_RATE: 'gst_rate',
+    FREQUENCY: 'frequency',
+    IS_ACTIVE: 'is_active',
+    CREATED_AT: 'created_at',
+    UPDATED_AT: 'updated_at',
+    DELETED_AT: 'deleted_at',
+    CREATED_BY: 'created_by',
+    UPDATED_BY: 'updated_by',
+  },
+  HEAD_TYPE: { MAINTENANCE: 'MAINTENANCE', UTILITY: 'UTILITY', FUND: 'FUND', OTHER: 'OTHER' },
+  CALCULATION_BASIS: { FLAT: 'FLAT', PER_SQFT: 'PER_SQFT', CUSTOM: 'CUSTOM' },
+  FREQUENCY: { MONTHLY: 'MONTHLY', QUARTERLY: 'QUARTERLY', ANNUAL: 'ANNUAL', ONE_TIME: 'ONE_TIME' },
+};
+
+const INVOICES = {
+  NAME: 'invoices',
+  COLUMNS: {
+    ID: 'id',
+    SOCIETY_ID: 'society_id',
+    UNIT_ID: 'unit_id',
+    RESIDENT_ID: 'resident_id',
+    INVOICE_NUMBER: 'invoice_number',
+    BILLING_PERIOD: 'billing_period',
+    INVOICE_DATE: 'invoice_date',
+    DUE_DATE: 'due_date',
+    SUBTOTAL: 'subtotal',
+    GST_AMOUNT: 'gst_amount',
+    PENALTY_AMOUNT: 'penalty_amount',
+    TOTAL_AMOUNT: 'total_amount',
+    PAID_AMOUNT: 'paid_amount',
+    STATUS: 'status',
+    IS_ACTIVE: 'is_active',
+    CREATED_AT: 'created_at',
+    UPDATED_AT: 'updated_at',
+    DELETED_AT: 'deleted_at',
+    CREATED_BY: 'created_by',
+    UPDATED_BY: 'updated_by',
+  },
+  STATUS: { PENDING: 'PENDING', PARTIAL: 'PARTIAL', PAID: 'PAID', OVERDUE: 'OVERDUE' },
+};
+
+const PENALTIES = {
+  NAME: 'penalties',
+  COLUMNS: {
+    ID: 'id',
+    SOCIETY_ID: 'society_id',
+    UNIT_ID: 'unit_id',
+    APPLIED_DATE: 'applied_date',
+    REASON: 'reason',
+    AMOUNT: 'amount',
+    STATUS: 'status',
+    IS_ACTIVE: 'is_active',
+    CREATED_AT: 'created_at',
+    UPDATED_AT: 'updated_at',
+    DELETED_AT: 'deleted_at',
+    CREATED_BY: 'created_by',
+    UPDATED_BY: 'updated_by',
+  },
+  STATUS: { OVERDUE: 'OVERDUE', PAID: 'PAID', WAIVED: 'WAIVED' },
+};
+
+const INVOICE_LINE_ITEMS = {
+  NAME: 'invoice_line_items',
+  COLUMNS: {
+    ID: 'id',
+    INVOICE_ID: 'invoice_id',
+    MAINTENANCE_HEAD_ID: 'maintenance_head_id',
+    DESCRIPTION: 'description',
+    QUANTITY: 'quantity',
+    RATE: 'rate',
+    AMOUNT: 'amount',
+    GST_RATE: 'gst_rate',
+    GST_AMOUNT: 'gst_amount',
+    CREATED_AT: 'created_at',
+    UPDATED_AT: 'updated_at',
+    DELETED_AT: 'deleted_at',
+    CREATED_BY: 'created_by',
+    UPDATED_BY: 'updated_by',
+  },
+};
+
+const PAYMENTS = {
+  NAME: 'payments',
+  COLUMNS: {
+    ID: 'id',
+    INVOICE_ID: 'invoice_id',
+    SOCIETY_ID: 'society_id',
+    UNIT_ID: 'unit_id',
+    PAYMENT_DATE: 'payment_date',
+    AMOUNT: 'amount',
+    PAYMENT_MODE: 'payment_mode',
+    GATEWAY_REF: 'gateway_ref',
+    IDEMPOTENCY_KEY: 'idempotency_key',
+    STATUS: 'status',
+    RECEIPT_URL: 'receipt_url',
+    IS_ACTIVE: 'is_active',
+    CREATED_AT: 'created_at',
+    UPDATED_AT: 'updated_at',
+    DELETED_AT: 'deleted_at',
+    CREATED_BY: 'created_by',
+    UPDATED_BY: 'updated_by',
+  },
+  STATUS: { SUCCESS: 'SUCCESS', FAILED: 'FAILED', PENDING: 'PENDING', REFUNDED: 'REFUNDED' },
+  PAYMENT_MODE: { UPI: 'UPI', NEFT: 'NEFT', RTGS: 'RTGS', CARD: 'CARD', CASH: 'CASH', CHEQUE: 'CHEQUE', RAZORPAY: 'RAZORPAY' },
+};
+
+const EXPENSE_CATEGORIES = {
+  NAME: 'expense_categories',
+  COLUMNS: {
+    ID: 'id',
+    SOCIETY_ID: 'society_id',
+    CATEGORY_NAME: 'category_name',
+    IS_ACTIVE: 'is_active',
+    CREATED_AT: 'created_at',
+    UPDATED_AT: 'updated_at',
+    DELETED_AT: 'deleted_at',
+    CREATED_BY: 'created_by',
+    UPDATED_BY: 'updated_by',
+  },
+};
+
+const EXPENSES = {
+  NAME: 'expenses',
+  COLUMNS: {
+    ID: 'id',
+    SOCIETY_ID: 'society_id',
+    CATEGORY_ID: 'category_id',
+    VENDOR_ID: 'vendor_id',
+    EXPENSE_DATE: 'expense_date',
+    DESCRIPTION: 'description',
+    AMOUNT: 'amount',
+    GST_AMOUNT: 'gst_amount',
+    BILL_URL: 'bill_url',
+    APPROVED_BY: 'approved_by',
+    REJECTION_REASON: 'rejection_reason',
+    STATUS: 'status',
+    IS_ACTIVE: 'is_active',
+    CREATED_AT: 'created_at',
+    UPDATED_AT: 'updated_at',
+    DELETED_AT: 'deleted_at',
+    CREATED_BY: 'created_by',
+    UPDATED_BY: 'updated_by',
+  },
+  STATUS: { PENDING: 'PENDING', APPROVED: 'APPROVED', REJECTED: 'REJECTED' },
+};
+
+const AUDIT_LOGS = {
+  NAME: 'audit_logs',
+};
+
+module.exports = {
+  MAINTENANCE_HEADS,
+  INVOICES,
+  PENALTIES,
+  INVOICE_LINE_ITEMS,
+  PAYMENTS,
+  EXPENSE_CATEGORIES,
+  EXPENSES,
+  AUDIT_LOGS,
+};

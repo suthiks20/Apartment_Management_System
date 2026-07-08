@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 20% 98%;
+  --foreground: 222 47% 11%;
+  --muted: 210 16% 93%;
+  --border: 214 32% 91%;
+  --primary: 222 47% 11%;
+  --ring: 215 20% 65%;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.dark {
+  --background: 220 13% 6%;
+  --foreground: 210 40% 98%;
+  --muted: 220 10% 14%;
+  --border: 220 10% 18%;
+  --primary: 210 40% 98%;
+  --ring: 216 12% 84%;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ── Global dark mode surface overrides ───────────────────────────────── */
+/* These catch bare bg-white / bg-gray-* that don't have dark: variants.  */
+
+.dark .bg-white {
+  background-color: #111318 !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: #0d0f12 !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: #1a1d24 !important;
+}
+
+/* Borders */
+.dark .border-gray-200,
+.dark .border-gray-100 {
+  border-color: #2a2f3a !important;
+}
+
+/* Text on surfaces without dark: variants */
+.dark .text-gray-900,
+.dark .text-gray-800 {
+  color: #f1f5f9 !important;
+}
+
+.dark .text-gray-700 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-gray-600 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-gray-500 {
+  color: #64748b !important;
+}
+
+/* Table rows */
+.dark table {
+  background-color: #111318;
+}
+
+.dark thead {
+  background-color: #0d0f12;
+}
+
+.dark tbody tr:hover {
+  background-color: rgba(26, 29, 36, 0.8);
+}
+
+/* Native inputs / selects without dark: class */
+.dark input:not([type="checkbox"]):not([type="radio"]):not([class*="dark:"]),
+.dark select:not([class*="dark:"]),
+.dark textarea:not([class*="dark:"]) {
+  background-color: #1a1d24;
+  border-color: #2a2f3a;
+  color: #f1f5f9;
+}
+
+/* Dropdown / listbox menus */
+.dark [role="listbox"],
+.dark [role="menu"] {
+  background-color: #1a1d24;
+  border-color: #2a2f3a;
+}
+
+/* Scrollbars */
+.dark ::-webkit-scrollbar-track {
+  background: #0d0f12;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2a2f3a;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* ── Keyframe animations ──────────────────────────────────────────────── */
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes countdown {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: 100; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
